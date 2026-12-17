@@ -21,7 +21,11 @@ MEDIA_PDF_DIR = os.path.join(os.path.dirname(__file__), 'media', 'mavzular', 'pd
 os.makedirs(MEDIA_PDF_DIR, exist_ok=True)
 
 # Manba papkasi
-SOURCE_DIR = r"C:\Users\user\Desktop\darsliklar\7-sinf_mavzular"
+# Manba: SOURCE_DIR muhit o'zgaruvchisi yoki repodagi darsliklar/ papkasi
+SOURCE_DIR = os.environ.get(
+    'SOURCE_DIR',
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'darsliklar'),
+)
 
 # ===== 2. Mavzu ma'lumotlari =====
 # (fayl_nomi_prefix, mavzu_nomi, bob_raqami, bet_boshi)
@@ -31,9 +35,9 @@ MAVZULAR = [
 
     # I BOB
     ("01_1-mavzu_Fizika_fani_taraqqiyoti_tarixida_Orta_Osiyo_olimlari",
-     "1-mavzu. Fizika fani taraqqiyoti tarixida O'rta Osiyo olimlari", 1, 7),
+     "1-mavzu. Fizika fani taraqqiyoti tarixida O'rta Osiyo olimlarining tutgan o'rni", 1, 7),
     ("02_2-mavzu_Ozbekistonda_ilmiy_maktab_yaratgan_fizik_olimlar",
-     "2-mavzu. O'zbekistonda ilmiy maktab yaratgan fizik olimlar", 1, 10),
+     "2-mavzu. Fizika sohasida O'zbekistonda ilmiy maktab yaratgan fizik olimlar", 1, 10),
     ("03_3-mavzu_Fizik_kattaliklar_Xalqaro_birliklar_sistemasi_SI",
      "3-mavzu. Fizik kattaliklar. Xalqaro birliklar sistemasi (SI)", 1, 13),
     ("04_4-mavzu_Fizikada_tadqiqot_metodlari",
@@ -53,7 +57,7 @@ MAVZULAR = [
     ("11_11-mavzu_Notekis_harakat",
      "11-mavzu. Notekis harakat", 1, 39),
     ("12_12-mavzu_Laboratoriya_ishi_Notekis_harakat_ortacha_tezlik",
-     "12-mavzu. Lab ishi: Notekis harakatning o'rtacha tezligini aniqlash", 1, 42),
+     "12-mavzu. Laboratoriya ishi: Notekis harakatning o'rtacha tezligini aniqlash", 1, 42),
     ("13_13-mavzu_Masalalar_yechish",
      "13-mavzu. Masalalar yechish", 1, 43),
     ("14_14-mavzu_Aylana_boylab_harakat",
@@ -67,7 +71,7 @@ MAVZULAR = [
     ("17_17-mavzu_Zichlik_va_uning_birliklari",
      "17-mavzu. Zichlik va uning birliklari", 2, 55),
     ("18_18-mavzu_Laboratoriya_ishi_Jismlar_zichligini_aniqlash",
-     "18-mavzu. Lab ishi: Jismlar zichligini aniqlash", 2, 59),
+     "18-mavzu. Laboratoriya ishi: Turli shakldagi jismlarning zichligini aniqlash", 2, 59),
     ("19_19-mavzu_Jismlarning_ozaro_tasiri_Kuch",
      "19-mavzu. Jismlarning o'zaro ta'siri. Kuch", 2, 62),
     ("20_20-mavzu_Bosim_va_uning_birliklari",
@@ -81,7 +85,7 @@ MAVZULAR = [
     ("24_24-mavzu_Masalalar_yechish",
      "24-mavzu. Masalalar yechish", 2, 76),
     ("25_25-mavzu_Atmosfera_bosimi_va_Loyiha_ishi",
-     "25-mavzu. Atmosfera bosimi va Loyiha ishi", 2, 78),
+     "25-mavzu. Atmosfera bosimi va Loyiha ishi: Atmosfera bosimining amalda namoyishi", 2, 78),
     ("26_26-mavzu_Mexanik_ish",
      "26-mavzu. Mexanik ish", 2, 83),
     ("27_27-mavzu_Mexanik_energiyaning_turlari",
@@ -97,15 +101,15 @@ MAVZULAR = [
     ("31_31-mavzu_Ichki_energiya",
      "31-mavzu. Ichki energiya", 3, 96),
     ("32_32-mavzu_Issiqlik_miqdori_va_Loyiha_ishi",
-     "32-mavzu. Issiqlik miqdori va Loyiha ishi", 3, 100),
+     "32-mavzu. Issiqlik miqdori va Loyiha ishi: Issiqlik o'tkazuvchanlikni o'rganish", 3, 100),
     ("33_33-mavzu_Masalalar_yechish",
      "33-mavzu. Masalalar yechish", 3, 104),
     ("34_34-mavzu_Amaliy_mashgulot_Issiqlik_almashinuvi",
-     "34-mavzu. Amaliy mashg'ulot: Issiqlik almashinuvi", 3, 106),
+     "34-mavzu. Amaliy mashg'ulot: Turli temperaturali suvlar aralashtirilganda issiqlik almashinuvi", 3, 106),
     ("35_35-mavzu_Yoqilgining_solishtirma_yonish_issiqligi",
      "35-mavzu. Yoqilg'ining solishtirma yonish issiqligi", 3, 107),
     ("36_36-mavzu_Buglanish_Kondensatsiya_Qaynash",
-     "36-mavzu. Bug'lanish. Kondensatsiya. Qaynash", 3, 110),
+     "36-mavzu. Bug'lanish va kondensatsiya. Qaynash", 3, 110),
     ("37_37-mavzu_Qattiq_jismning_erishi_va_qotishi",
      "37-mavzu. Qattiq jismning erishi va qotishi", 3, 115),
     ("38_38-mavzu_Masalalar_yechish_va_III_bob_topshiriqlari",
@@ -137,7 +141,7 @@ MAVZULAR = [
     ("50_50-mavzu_Masalalar_yechish",
      "50-mavzu. Masalalar yechish", 4, 156),
     ("51_51-mavzu_Laboratoriya_ishi_Tok_kuchi_va_kuchlanish",
-     "51-mavzu. Lab ishi: Tok kuchi va kuchlanishni o'lchash", 4, 158),
+     "51-mavzu. Laboratoriya ishi: Elektr zanjirida tok kuchi va kuchlanishni o'lchash", 4, 158),
     ("52_52-mavzu_Elektr_qarshilik",
      "52-mavzu. Elektr qarshilik", 4, 159),
     ("53_53-mavzu_Rezistorlar_Reostatlar",
@@ -149,7 +153,7 @@ MAVZULAR = [
     ("56_56-mavzu_Amaliy_mashgulot_Reostat_yordamida_tok_rostlash",
      "56-mavzu. Amaliy mashg'ulot: Reostat yordamida tok kuchini rostlash", 4, 171),
     ("57_57-mavzu_Laboratoriya_ishi_va_IV_bob_topshiriqlari",
-     "57-mavzu. Lab ishi va IV bob topshiriqlari", 4, 172),
+     "57-mavzu. Laboratoriya ishi: Om qonunini o'rganish va IV bob topshiriqlari", 4, 172),
 
     # V BOB
     ("58_58-mavzu_Yoruglikning_togri_chiziq_boylab_tarqalishi",
@@ -161,7 +165,7 @@ MAVZULAR = [
     ("61_61-mavzu_Linza",
      "61-mavzu. Linza", 5, 184),
     ("62_62-mavzu_Amaliy_mashgulot_va_V_bob_topshiriqlari",
-     "62-mavzu. Amaliy mashg'ulot va V bob topshiriqlari", 5, 186),
+     "62-mavzu. Amaliy mashg'ulot: Yorug'likning yassi ko'zgudan qaytishi va V bob topshiriqlari", 5, 186),
 
     # OXIRGI
     ("63_Mashqlar_javoblari_va_Adabiyotlar",
@@ -175,12 +179,12 @@ print("=" * 60)
 darslik, created = Darslik.objects.get_or_create(
     grade=7,
     defaults={
-        'subject':  'Mexanika',
-        'subtitle': 'Harakat, Kuch va Energiya',
+        'subject':  'Fizika',
+        'subtitle': 'Mexanika, Issiqlik, Elektr, Optika',
         'icon':     '🚀',
         'color':    '#38bdf8',
         'accent':   '#0891b2',
-        'formulas': ['F = ma', 'v = v₀ + at', 'E = mgh'],
+        'formulas': ['υ = s / t', 'ρ = m / V', 'p = F / S', 'I = U / R'],
         'chapters': 5,
         'pages':    192,
         'is_published': True,

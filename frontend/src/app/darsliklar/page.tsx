@@ -24,10 +24,13 @@ const LAB_CATEGORIES: { id: LabCategory; label: string; icon: React.ReactNode; c
   { id: 'loyiha', label: 'Loyiha ishi',         icon: <FolderKanban className="h-3.5 w-3.5" />, color: '#a78bfa', match: 'loyiha' },
 ]
 
+// "Lab ishi" ham, "Laboratoriya ishi" ham laboratoriya hisoblanadi
+const isLabMavzu = (mavzu: string) => /lab(oratoriya)?\s+ishi/i.test(mavzu)
+
 function filterMavzu(mavzu: string, cat: LabCategory): boolean {
   if (cat === 'all') return true
-  const m = cat === 'lab' ? 'lab ishi' : cat === 'amaliy' ? 'amaliy' : 'loyiha'
-  return mavzu.toLowerCase().includes(m)
+  if (cat === 'lab') return isLabMavzu(mavzu)
+  return mavzu.toLowerCase().includes(cat === 'amaliy' ? 'amaliy' : 'loyiha')
 }
 
 // ── Interfaces ───────────────────────────────────────────────────────────────
@@ -442,7 +445,7 @@ function MavzuList({ book, category }: { book: GradeBook; category: LabCategory 
           }}
         >
           {filtered.map((m, i) => {
-            const isLab    = m.mavzu.toLowerCase().includes('lab ishi')
+            const isLab    = isLabMavzu(m.mavzu)
             const isAmaliy = m.mavzu.toLowerCase().includes('amaliy')
             const isLoyiha = m.mavzu.toLowerCase().includes('loyiha')
             const tag = isLab ? { label: 'Lab', color: '#38bdf8' }
