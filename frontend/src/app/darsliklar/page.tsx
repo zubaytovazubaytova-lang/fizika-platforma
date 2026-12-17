@@ -452,6 +452,9 @@ function MavzuList({ book, category }: { book: GradeBook; category: LabCategory 
               : isAmaliy ? { label: 'Amaliy', color: '#34d399' }
               : isLoyiha ? { label: 'Loyiha', color: '#a78bfa' }
               : null
+            // Tartib raqami sifatida mavzuning o'z raqamini ko'rsatamiz ("9-mavzu. …" → 9).
+            // Kirish/yakuniy qismlarda raqam yo'q — ular "·" bilan belgilanadi.
+            const mavzuNum = m.mavzu.match(/^(\d+)\s*-\s*mavzu/i)?.[1] ?? '·'
 
             return (
               <div
@@ -464,7 +467,7 @@ function MavzuList({ book, category }: { book: GradeBook; category: LabCategory 
               >
                 <span className="shrink-0 text-xs tabular-nums w-5 text-center"
                   style={{ color: `${accentColor}45` }}>
-                  {i + 1}
+                  {mavzuNum}
                 </span>
 
                 <span className="flex-1 text-sm truncate" style={{ color: 'rgba(210,220,235,0.88)' }}>
