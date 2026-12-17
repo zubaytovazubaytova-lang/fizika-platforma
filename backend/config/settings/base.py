@@ -166,7 +166,6 @@ JAZZMIN_UI_TWEAKS = {
     "navbar_fixed": True,
     "layout_boxed": False,
     "footer_fixed": False,
-    "sidebar_fixed": True,
     "sidebar": "sidebar-dark-primary",
     "sidebar_nav_small_text": False,
     "sidebar_disable_expand": False,
@@ -236,7 +235,8 @@ CORS_ALLOW_HEADERS = [
 ]
 
 # ── XSS / Clickjacking himoya ─────────────────────────────────────────────────
-X_FRAME_OPTIONS        = 'DENY'
+# Jazzmin related-modal oynalari iframe ishlatadi — faqat o'z domenimizga ruxsat
+X_FRAME_OPTIONS        = 'SAMEORIGIN'
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # ── Email ─────────────────────────────────────────────────────────────────────

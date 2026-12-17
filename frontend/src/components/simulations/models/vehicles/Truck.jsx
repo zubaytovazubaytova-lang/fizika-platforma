@@ -2,10 +2,10 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 
 export default function Truck({ position = [0, 0, 0], moving = false, speed = 1 }) {
-  const wRefs = Array.from({ length: 10 }, () => useRef())
+  const wRefs = useRef([])
   useFrame(() => {
     const d = moving ? speed * 0.06 : 0
-    wRefs.forEach(w => { if (w.current) w.current.rotation.x += d })
+    wRefs.current.forEach(w => { if (w) w.rotation.x += d })
   })
   const red    = <meshStandardMaterial color="#DC2626" metalness={0.5} roughness={0.3} />
   const gray   = <meshStandardMaterial color="#E5E7EB" roughness={0.5} />
@@ -36,7 +36,7 @@ export default function Truck({ position = [0, 0, 0], moving = false, speed = 1 
       <mesh position={[1.5, 1.5, -0.52]}><cylinderGeometry args={[0.05, 0.06, 0.9, 6]} />{chrome}</mesh>
       {/* Wheels */}
       {wPositions.map((wp, i) => (
-        <group key={i} ref={wRefs[i]} position={wp} rotation={[0, Math.PI/2, 0]}>
+        <group key={i} ref={el => { wRefs.current[i] = el }} position={wp} rotation={[0, Math.PI/2, 0]}>
           <mesh><torusGeometry args={[0.35, 0.12, 8, 20]} />{black}</mesh>
           <mesh><cylinderGeometry args={[0.2, 0.2, 0.1, 8]} /><meshStandardMaterial color="#888" metalness={0.7} /></mesh>
         </group>

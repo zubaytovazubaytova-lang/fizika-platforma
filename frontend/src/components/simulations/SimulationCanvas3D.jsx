@@ -1,11 +1,10 @@
 'use client'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Environment, Grid } from '@react-three/drei'
 import { Suspense } from 'react'
 
 function CameraFollower({ targetX }) {
-  const { camera } = useThree()
-  useFrame(() => {
+  useFrame(({ camera }) => {
     camera.position.x += (targetX - camera.position.x + 0) * 0.05
     camera.lookAt(targetX, 0, 0)
   })

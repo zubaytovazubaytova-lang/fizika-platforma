@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 import React, { useRef, useState, useCallback, useEffect, useMemo } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Grid, Html, useGLTF } from '@react-three/drei'

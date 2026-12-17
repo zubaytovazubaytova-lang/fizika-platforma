@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
 
 export default function Ant({ position = [0, 0, 0], moving = false, speed = 1 }) {
   const group = useRef()
-  const legRefs = Array.from({ length: 6 }, () => useRef())
+  // Hook'larni sikl ichida chaqirmaslik uchun bitta ref ichida massiv saqlaymiz
+  const legRefs = useRef([])
   const antRef1 = useRef(); const antRef2 = useRef()
 
   useFrame((state) => {
@@ -12,10 +12,10 @@ export default function Ant({ position = [0, 0, 0], moving = false, speed = 1 })
     if (group.current && moving) {
       group.current.position.y = position[1] + Math.abs(Math.sin(t * 3)) * 0.04
     }
-    legRefs.forEach((ref, i) => {
-      if (ref.current) {
+    legRefs.current.forEach((leg, i) => {
+      if (leg) {
         const phase = (i % 3) * (Math.PI * 2 / 3)
-        ref.current.rotation.z = Math.sin(t * 4 + phase) * 0.4 * (i < 3 ? 1 : -1)
+        leg.rotation.z = Math.sin(t * 4 + phase) * 0.4 * (i < 3 ? 1 : -1)
       }
     })
     if (antRef1.current) antRef1.current.rotation.z = Math.sin(t * 2) * 0.3
@@ -41,7 +41,7 @@ export default function Ant({ position = [0, 0, 0], moving = false, speed = 1 })
       <group ref={antRef2} position={[-0.1, 0.2, -0.55]}><mesh rotation={[0.3, 0, -0.3]}><cylinderGeometry args={[0.02, 0.01, 0.6, 4]} />{mat}</mesh></group>
       {/* 6 legs */}
       {[[-0.2, -0.1, -0.1], [-0.2, -0.1, 0.05], [-0.2, -0.1, 0.2], [0.2, -0.1, -0.1], [0.2, -0.1, 0.05], [0.2, -0.1, 0.2]].map((pos, i) => (
-        <group key={i} ref={legRefs[i]} position={pos}>
+        <group key={i} ref={el => { legRefs.current[i] = el }} position={pos}>
           <mesh rotation={[0, 0, i < 3 ? -Math.PI / 4 : Math.PI / 4]}>
             <cylinderGeometry args={[0.025, 0.015, 0.5, 4]} />
             {mat}
